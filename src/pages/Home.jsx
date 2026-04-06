@@ -1,6 +1,8 @@
 import useScrollReveal from '../hooks/useScrollReveal';
+import { useModal } from '../context/ModalContext';
 
 export default function Home() {
+  const { openRegistrationModal } = useModal();
   useScrollReveal();
   return (
     <div id="home">
@@ -26,9 +28,12 @@ export default function Home() {
                     You may achieve everything you call success — money, car, home — but without good health, can you truly enjoy it?
                 </p>
 <div className="flex flex-wrap gap-4 md:gap-6 mb-16 reveal delay-200">
-<button className="bg-primary-fixed text-on-primary-fixed px-8 md:px-10 py-4 rounded-full font-bold text-lg flex items-center gap-2 group hover:opacity-90 transition-all font-body hover-lift">
-                        Get Started
-                        <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+<button 
+  onClick={openRegistrationModal}
+  className="bg-primary-fixed text-on-primary-fixed px-8 md:px-10 py-4 rounded-full font-bold text-lg flex items-center gap-2 group hover:opacity-90 transition-all font-body hover-lift"
+>
+    Get Started
+    <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
 </button>
 <button className="border-2 border-white/30 text-white hover:bg-white/10 px-8 md:px-10 py-4 rounded-full font-bold text-lg transition-all backdrop-blur-sm font-body">
                         Know More
@@ -146,9 +151,12 @@ export default function Home() {
 </div>
 </label>
 </div>
-<button className="bg-primary text-white px-12 py-5 rounded-full text-xl font-bold hover:bg-primary-container transition-all shadow-xl font-body">
-                Submit Inquiry
-            </button>
+<button 
+  onClick={openRegistrationModal}
+  className="bg-primary text-white px-12 py-5 rounded-full text-xl font-bold hover:bg-primary-container transition-all shadow-xl font-body"
+>
+    Submit Inquiry
+</button>
 </div>
 </section>
 {/*  Footer  */}

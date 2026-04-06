@@ -1,6 +1,8 @@
 import useScrollReveal from '../hooks/useScrollReveal';
+import { useModal } from '../context/ModalContext';
 
 export default function BenefitsFaq() {
+  const { openRegistrationModal } = useModal();
   useScrollReveal();
   return (
     <div id="benefits-faq">
@@ -12,15 +14,18 @@ export default function BenefitsFaq() {
 <span className="inline-block px-4 py-1 rounded-full bg-secondary-container text-on-secondary-container font-medium text-sm mb-6 tracking-wider font-serif italic">Holistic Wellness</span>
 <h1 className="font-headline text-5xl md:text-9xl text-primary leading-[1] mb-8">
                     Cultivate Vitality <br/>
-<span className="italic font-light md:block">&amp; Inner Clarity</span>
+<span className="swash-italic text-secondary-fixed">Inside Out</span>
 </h1>
-<p className="text-xl md:text-2xl text-on-surface-variant max-w-xl leading-relaxed mb-10 font-serif mx-auto md:mx-0">
-                    Discover the profound science of Classical Hatha Yoga. A journey to harmonize your physical body, calm your mind, and awaken your inner spirit.
+<p className="text-xl md:text-3xl text-on-surface-variant font-serif italic mb-10 max-w-xl leading-relaxed">
+                    Transform your physical and mental health with ancient tools for modern times.
                 </p>
-<div className="flex flex-wrap justify-center md:justify-start gap-4">
-<button className="bg-primary-fixed text-on-primary-fixed px-8 md:px-10 py-4 rounded-full font-bold text-lg md:text-xl hover:opacity-80 transition-all shadow-xl shadow-primary/5 font-serif">
-                        Join Today
-                    </button>
+<div className="flex flex-wrap gap-6 justify-center md:justify-start">
+<button 
+  onClick={openRegistrationModal}
+  className="bg-primary text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-primary-container transition-all shadow-xl font-body hover-lift"
+>
+    Join Today
+</button>
 <button className="px-8 md:px-10 py-4 rounded-full border border-outline-variant/20 text-primary font-bold text-lg md:text-xl hover:bg-surface-container-low transition-all font-serif">
                         View Schedule
                     </button>
@@ -196,9 +201,12 @@ export default function BenefitsFaq() {
 <p className="text-surface-container-low text-xl md:text-2xl mb-10 md:mb-12 leading-relaxed font-serif italic">
                         Start your journey with a community dedicated to authentic practice and holistic growth.
                     </p>
-<button className="bg-primary-fixed text-on-primary-fixed px-10 md:px-12 py-4 md:py-5 rounded-full font-bold text-xl md:text-2xl hover:scale-105 transition-transform duration-300 shadow-2xl shadow-black/20 flex items-center gap-3 mx-auto font-serif">
-                        Join Today
-                        <span className="material-symbols-outlined text-2xl">arrow_right_alt</span>
+<button 
+  onClick={openRegistrationModal}
+  className="bg-secondary-fixed text-primary px-10 md:px-12 py-5 md:py-6 rounded-full font-bold text-xl md:text-2xl hover:bg-white transition-all shadow-2xl hover-lift font-body"
+>
+    Join Today
+    <span className="material-symbols-outlined text-2xl">arrow_right_alt</span>
 </button>
 </div>
 </div>

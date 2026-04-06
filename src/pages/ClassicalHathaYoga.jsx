@@ -1,6 +1,8 @@
 import useScrollReveal from '../hooks/useScrollReveal';
+import { useModal } from '../context/ModalContext';
 
 export default function ClassicalHathaYoga() {
+  const { openRegistrationModal } = useModal();
   useScrollReveal();
   return (
     <div id="classical-hatha-yoga">
@@ -18,9 +20,12 @@ export default function ClassicalHathaYoga() {
                 Yoga Sanjeevini brings the timeless wisdom of Isha Classical Hatha Yoga to the modern seeker. Not as an exercise, but as a gateway to liberation.
             </p>
 <div className="pt-6 reveal delay-200">
-<button className="bg-primary text-white px-8 md:px-10 py-4 md:py-5 rounded-full text-lg font-semibold hover:bg-primary-container transition-all shadow-xl shadow-primary/10">
-                    Start Your Journey
-                </button>
+<button 
+  onClick={openRegistrationModal}
+  className="bg-primary text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-primary-container transition-all shadow-xl hover-lift"
+>
+    Register Now
+</button>
 </div>
 </div>
 </section>
@@ -154,8 +159,11 @@ export default function ClassicalHathaYoga() {
                         Weekend foundation program available. No prior experience required. Our sessions are structured to take you from a complete beginner to a confident practitioner.
                     </p>
 <div className="flex flex-col gap-4">
-<button className="bg-primary-fixed text-on-primary-fixed w-full py-4 md:py-5 rounded-full font-bold text-lg hover:brightness-110 transition-all flex justify-center items-center gap-3">
-                            Register Now <span className="material-symbols-outlined">app_registration</span>
+<button 
+  onClick={openRegistrationModal}
+  className="bg-primary-fixed text-on-primary-fixed w-full py-4 md:py-5 rounded-full font-bold text-lg hover:brightness-110 transition-all flex justify-center items-center gap-3"
+>
+    Register Now <span className="material-symbols-outlined">app_registration</span>
 </button>
 <button className="bg-transparent border border-surface-container-low/30 text-surface-container-low w-full py-4 md:py-5 rounded-full font-bold text-lg hover:bg-surface-container-low/10 transition-all">
                             Book a Free Consultation

@@ -1,6 +1,8 @@
 import useScrollReveal from '../hooks/useScrollReveal';
+import { useModal } from '../context/ModalContext';
 
 export default function AboutInstructor() {
+  const { openRegistrationModal } = useModal();
   useScrollReveal();
   return (
     <div id="about-instructor">
@@ -79,12 +81,15 @@ export default function AboutInstructor() {
 <section className="py-20 md:py-32 px-6 md:px-12 bg-surface-container-high/30">
 <div className="max-w-screen-2xl mx-auto">
 <div className="flex flex-col md:flex-row justify-between items-center md:items-end mb-16 text-center md:text-left gap-6 reveal">
-<div>
-<h2 className="font-serif text-4xl md:text-6xl text-primary mb-4">Guided <span className="italic">Practices</span></h2>
-<p className="font-serif text-lg md:text-xl text-primary/60 max-w-md">Experience the stillness through our introductory instructional sessions.</p>
+<div className="font-serif text-4xl md:text-6xl text-primary mb-4">
+                  Guided <span className="italic">Practices</span>
+                  <p className="font-serif text-lg md:text-xl text-primary/60 max-w-md">Experience the stillness through our introductory instructional sessions.</p>
 </div>
-<button className="font-serif font-bold text-primary flex items-center gap-2 group text-lg">
-                    View All Practices <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+<button 
+  onClick={openRegistrationModal}
+  className="font-serif font-bold text-primary flex items-center gap-2 group text-lg"
+>
+    View All Practices <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
 </button>
 </div>
 <div className="grid grid-cols-1 md:grid-cols-2 gap-12">

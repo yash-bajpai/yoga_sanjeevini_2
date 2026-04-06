@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { useModal } from '../context/ModalContext';
 
 export default function Navbar() {
+  const { openRegistrationModal } = useModal();
   const [isOpen, setIsOpen] = useState(false);
 
   const navLinkClasses = "font-headline text-lg italic tracking-tight transition-all duration-300 text-on-surface-variant hover:text-primary";
@@ -39,9 +41,12 @@ export default function Navbar() {
 
         {/* Mobile Toggle & CTA */}
         <div className="flex items-center gap-4">
-          <button className="hidden md:block bg-primary-fixed text-on-primary-fixed px-8 py-3 rounded-full font-bold hover:opacity-80 transition-all duration-300 scale-95 hover:scale-100 ease-in-out font-body">
-            Get Started
-          </button>
+          <button 
+  onClick={openRegistrationModal}
+  className="hidden md:block bg-primary-fixed text-on-primary-fixed px-8 py-3 rounded-full font-bold hover:opacity-80 transition-all duration-300 scale-95 hover:scale-100 ease-in-out font-body"
+>
+  Get Started
+</button>
           
           <button 
             onClick={() => setIsOpen(!isOpen)}
@@ -63,9 +68,12 @@ export default function Navbar() {
             <a href="#classical-hatha-yoga" onClick={(e) => handleNavClick(e, 'classical-hatha-yoga')} className={mobileNavLinkClasses}>Classical Hatha Yoga</a>
             <a href="#about-instructor" onClick={(e) => handleNavClick(e, 'about-instructor')} className={mobileNavLinkClasses}>About Instructor</a>
             <a href="#benefits-faq" onClick={(e) => handleNavClick(e, 'benefits-faq')} className={mobileNavLinkClasses}>Benefits &amp; FAQ</a>
-            <button className="bg-primary-fixed text-on-primary-fixed w-full py-4 rounded-full font-bold text-xl mt-4">
-              Get Started
-            </button>
+            <button 
+  onClick={() => { setIsOpen(false); openRegistrationModal(); }}
+  className="bg-primary-fixed text-on-primary-fixed w-full py-4 rounded-full font-bold text-xl mt-4"
+>
+  Get Started
+</button>
           </div>
         </div>
       )}
