@@ -6,7 +6,7 @@ export default function ClassicalHathaYoga() {
   useScrollReveal();
   return (
     <div id="classical-hatha-yoga">
-<main className="pt-24">
+<main className="pt-0">
 {/*  Hero Section  */}
 <section className="relative min-h-[600px] md:min-h-[800px] flex flex-col items-center justify-center text-center px-6 overflow-hidden">
 <div className="absolute inset-0 z-0 text-center">

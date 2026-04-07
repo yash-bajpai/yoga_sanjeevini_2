@@ -22,7 +22,7 @@ export default function Navbar() {
 
   return (
     <nav className="bg-surface/80 backdrop-blur-xl docked full-width top-0 sticky z-50 tonal-shift-only">
-      <div className="flex justify-between items-center w-full px-6 md:px-12 py-6 max-w-screen-2xl mx-auto">
+      <div className="flex justify-between items-center w-full px-6 md:px-12 py-4 max-w-screen-2xl mx-auto">
         <a 
           href="#home" 
           onClick={(e) => handleNavClick(e, 'home')}
@@ -43,7 +43,7 @@ export default function Navbar() {
         <div className="flex items-center gap-4">
           <button 
   onClick={openRegistrationModal}
-  className="hidden md:block bg-primary-fixed text-on-primary-fixed px-8 py-3 rounded-full font-bold hover:opacity-80 transition-all duration-300 scale-95 hover:scale-100 ease-in-out font-body"
+  className="hidden md:block bg-primary-fixed text-on-primary-fixed px-8 py-2.5 rounded-full font-bold hover:opacity-80 transition-all duration-300 scale-95 hover:scale-100 ease-in-out font-body"
 >
   Get Started
 </button>

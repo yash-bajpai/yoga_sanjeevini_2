@@ -1,5 +1,6 @@
 import useScrollReveal from '../hooks/useScrollReveal';
 import { useModal } from '../context/ModalContext';
+import { AnimatedTestimonials } from '../components/ui/animated-testimonials';
 
 export default function AboutInstructor() {
   const { openRegistrationModal } = useModal();
@@ -129,52 +130,34 @@ export default function AboutInstructor() {
 </div>
 </section>
 {/*  Testimonials Section  */}
-<section className="py-20 md:py-32 px-6 md:px-12 bg-background overflow-hidden">
-<div className="max-w-screen-2xl mx-auto">
-<h2 className="font-serif text-4xl md:text-6xl text-primary mb-16 text-center italic reveal">Voices from the Path</h2>
-<div className="flex gap-6 md:gap-8 overflow-x-auto pb-12 no-scrollbar snap-x snap-mandatory reveal delay-100">
-{/*  Testimonial 1  */}
-<div className="flex-none w-[85vw] md:w-[600px] snap-center">
-<div className="bg-surface-container-low p-8 md:p-16 rounded-xl relative h-full">
-<span className="material-symbols-outlined text-primary/10 text-6xl md:text-8xl absolute top-6 md:top-8 right-6 md:right-8" data-icon="format_quote">format_quote</span>
-<p className="font-serif text-2xl md:text-3xl text-primary leading-relaxed mb-8 italic">
-                            "The depth of knowledge Sanjeevini brings to each session is profound. It's not just a workout; it's a recalibration of my entire being."
-                        </p>
-<div>
-<h6 className="font-serif font-bold text-primary text-xl">Aditi Sharma</h6>
-<p className="font-serif text-primary/60 uppercase tracking-widest text-xs">Pranayama Practitioner</p>
-</div>
-</div>
-</div>
-{/*  Testimonial 2  */}
-<div className="flex-none w-[85vw] md:w-[600px] snap-center">
-<div className="bg-primary text-surface p-8 md:p-16 rounded-xl relative h-full">
-<span className="material-symbols-outlined text-surface/10 text-6xl md:text-8xl absolute top-6 md:top-8 right-6 md:right-8" data-icon="format_quote">format_quote</span>
-<p className="font-serif text-2xl md:text-3xl text-secondary-fixed leading-relaxed mb-8 italic">
-                            "Sanjeevini's presence is incredibly calming. She teaches with such precision and patience, making complex asanas feel accessible."
-                        </p>
-<div>
-<h6 className="font-serif font-bold text-white text-xl">Rohan Mehta</h6>
-<p className="font-serif text-surface/60 uppercase tracking-widest text-xs">Surya Kriya Student</p>
-</div>
-</div>
-</div>
-{/*  Testimonial 3  */}
-<div className="flex-none w-[85vw] md:w-[600px] snap-center">
-<div className="bg-surface-container-low p-8 md:p-16 rounded-xl relative h-full">
-<span className="material-symbols-outlined text-primary/10 text-6xl md:text-8xl absolute top-6 md:top-8 right-6 md:right-8" data-icon="format_quote">format_quote</span>
-<p className="font-serif text-2xl md:text-3xl text-primary leading-relaxed mb-8 italic">
-                            "Authenticity is rare today. Learning yoga from someone trained in the Isha tradition feels like tapping into a source of pure energy."
-                        </p>
-<div>
-<h6 className="font-serif font-bold text-primary text-xl">Kavita Iyer</h6>
-<p className="font-serif text-primary/60 uppercase tracking-widest text-xs">Advanced Hatha Yoga</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
+<AnimatedTestimonials
+  title="Voices from the Path"
+  subtitle="Reflections from those who have walked this journey with Sanjeevini."
+  autoRotateInterval={6000}
+  testimonials={[
+    {
+      id: 1,
+      name: 'Aditi Sharma',
+      role: 'Pranayama Practitioner',
+      initials: 'AS',
+      content: '"The depth of knowledge Sanjeevini brings to each session is profound. It\'s not just a workout; it\'s a recalibration of my entire being."',
+    },
+    {
+      id: 2,
+      name: 'Rohan Mehta',
+      role: 'Surya Kriya Student',
+      initials: 'RM',
+      content: '"Sanjeevini\'s presence is incredibly calming. She teaches with such precision and patience, making complex asanas feel accessible."',
+    },
+    {
+      id: 3,
+      name: 'Kavita Iyer',
+      role: 'Advanced Hatha Yoga',
+      initials: 'KI',
+      content: '"Authenticity is rare today. Learning yoga from someone trained in the Isha tradition feels like tapping into a source of pure energy."',
+    },
+  ]}
+/>
 </main>
 {/*  Footer  */}
     </div>

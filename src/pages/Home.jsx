@@ -1,5 +1,6 @@
 import useScrollReveal from '../hooks/useScrollReveal';
 import { useModal } from '../context/ModalContext';
+import { EtheralShadow } from '../components/ui/etheral-shadow';
 
 export default function Home() {
   const { openRegistrationModal } = useModal();
@@ -118,46 +119,54 @@ export default function Home() {
 </div>
 </section>
 {/*  Inquiry Section  */}
-<section className="bg-surface-container-low py-20 md:py-32 px-6 md:px-12">
-<div className="max-w-4xl mx-auto text-center">
-<h2 className="swash-italic text-4xl md:text-6xl text-primary mb-12 reveal">How can we help your journey?</h2>
-<div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-16">
-<label className="cursor-pointer group reveal delay-100 hover-lift">
-<input className="peer hidden" name="interest" type="radio"/>
-<div className="p-4 md:p-8 rounded-xl bg-surface-container-lowest border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary-container peer-checked:text-white transition-all h-full flex flex-col items-center justify-center text-center">
-<span className="material-symbols-outlined text-3xl md:text-4xl mb-2 md:mb-4 block group-hover:scale-110 transition-transform">bolt</span>
-<span className="font-headline font-bold text-base md:text-xl italic">Physical Vitality</span>
-</div>
-</label>
-<label className="cursor-pointer group reveal delay-200 hover-lift">
-<input className="peer hidden" name="interest" type="radio"/>
-<div className="p-4 md:p-8 rounded-xl bg-surface-container-lowest border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary-container peer-checked:text-white transition-all h-full flex flex-col items-center justify-center text-center">
-<span className="material-symbols-outlined text-3xl md:text-4xl mb-2 md:mb-4 block group-hover:scale-110 transition-transform">psychology</span>
-<span className="font-headline font-bold text-base md:text-xl italic">Mental Clarity</span>
-</div>
-</label>
-<label className="cursor-pointer group reveal delay-300 hover-lift">
-<input className="peer hidden" name="interest" type="radio"/>
-<div className="p-4 md:p-8 rounded-xl bg-surface-container-lowest border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary-container peer-checked:text-white transition-all h-full flex flex-col items-center justify-center text-center">
-<span className="material-symbols-outlined text-3xl md:text-4xl mb-2 md:mb-4 block group-hover:scale-110 transition-transform">auto_awesome</span>
-<span className="font-headline font-bold text-base md:text-xl italic">Spiritual Growth</span>
-</div>
-</label>
-<label className="cursor-pointer group reveal delay-400 hover-lift">
-<input className="peer hidden" name="interest" type="radio"/>
-<div className="p-4 md:p-8 rounded-xl bg-surface-container-lowest border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary-container peer-checked:text-white transition-all h-full flex flex-col items-center justify-center text-center">
-<span className="material-symbols-outlined text-3xl md:text-4xl mb-2 md:mb-4 block group-hover:scale-110 transition-transform">spa</span>
-<span className="font-headline font-bold text-base md:text-xl italic">Inner Peace</span>
-</div>
-</label>
-</div>
-<button 
-  onClick={openRegistrationModal}
-  className="bg-primary text-white px-12 py-5 rounded-full text-xl font-bold hover:bg-primary-container transition-all shadow-xl font-body"
->
-    Submit Inquiry
-</button>
-</div>
+<section className="relative py-20 md:py-32 px-6 md:px-12 overflow-hidden">
+  <div className="absolute inset-0 z-0">
+    <EtheralShadow 
+      color="rgba(113, 127, 107, 0.4)" // Soft Sage
+      animation={{ scale: 80, speed: 60 }} // Faster and more pronounced for visibility
+      noise={{ opacity: 0.6, scale: 1.2 }}
+      sizing="fill"
+    />
+  </div>
+  <div className="max-w-4xl mx-auto text-center relative z-10">
+    <h2 className="swash-italic text-4xl md:text-6xl text-primary mb-12 reveal">How can we help your journey?</h2>
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-16">
+      <label className="cursor-pointer group reveal delay-100 hover-lift">
+        <input className="peer hidden" name="interest" type="radio"/>
+        <div className="p-4 md:p-8 rounded-xl bg-surface/80 backdrop-blur-md border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary-container peer-checked:text-white transition-all h-full flex flex-col items-center justify-center text-center">
+          <span className="material-symbols-outlined text-3xl md:text-4xl mb-2 md:mb-4 block group-hover:scale-110 transition-transform">bolt</span>
+          <span className="font-headline font-bold text-base md:text-xl italic">Physical Vitality</span>
+        </div>
+      </label>
+      <label className="cursor-pointer group reveal delay-200 hover-lift">
+        <input className="peer hidden" name="interest" type="radio"/>
+        <div className="p-4 md:p-8 rounded-xl bg-surface/80 backdrop-blur-md border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary-container peer-checked:text-white transition-all h-full flex flex-col items-center justify-center text-center">
+          <span className="material-symbols-outlined text-3xl md:text-4xl mb-2 md:mb-4 block group-hover:scale-110 transition-transform">psychology</span>
+          <span className="font-headline font-bold text-base md:text-xl italic">Mental Clarity</span>
+        </div>
+      </label>
+      <label className="cursor-pointer group reveal delay-300 hover-lift">
+        <input className="peer hidden" name="interest" type="radio"/>
+        <div className="p-4 md:p-8 rounded-xl bg-surface/80 backdrop-blur-md border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary-container peer-checked:text-white transition-all h-full flex flex-col items-center justify-center text-center">
+          <span className="material-symbols-outlined text-3xl md:text-4xl mb-2 md:mb-4 block group-hover:scale-110 transition-transform">auto_awesome</span>
+          <span className="font-headline font-bold text-base md:text-xl italic">Spiritual Growth</span>
+        </div>
+      </label>
+      <label className="cursor-pointer group reveal delay-400 hover-lift">
+        <input className="peer hidden" name="interest" type="radio"/>
+        <div className="p-4 md:p-8 rounded-xl bg-surface/80 backdrop-blur-md border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary-container peer-checked:text-white transition-all h-full flex flex-col items-center justify-center text-center">
+          <span className="material-symbols-outlined text-3xl md:text-4xl mb-2 md:mb-4 block group-hover:scale-110 transition-transform">spa</span>
+          <span className="font-headline font-bold text-base md:text-xl italic">Inner Peace</span>
+        </div>
+      </label>
+    </div>
+    <button 
+      onClick={openRegistrationModal}
+      className="bg-primary text-white px-12 py-5 rounded-full text-xl font-bold hover:bg-primary-container transition-all shadow-xl font-body relative z-20"
+    >
+        Submit Inquiry
+    </button>
+  </div>
 </section>
 {/*  Footer  */}
     </div>
