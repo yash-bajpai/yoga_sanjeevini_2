@@ -8,6 +8,7 @@ import Home from './pages/Home';
 import ClassicalHathaYoga from './pages/ClassicalHathaYoga';
 import AboutInstructor from './pages/AboutInstructor';
 import BenefitsFaq from './pages/BenefitsFaq';
+import GetInTouch from './components/ui/get-in-touch';
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
           <ClassicalHathaYoga />
           <AboutInstructor />
           <BenefitsFaq />
+          <GetInTouch />
         </main>
         <Footer />
         <RegistrationModal />

@@ -1,16 +1,20 @@
+'use client';
+
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useAnimation, useInView } from 'framer-motion';
 import { Avatar, AvatarFallback } from './avatar';
 import { Separator } from './separator';
-import { Quote } from 'lucide-react';
-import { motion, useAnimation, useInView } from 'framer-motion';
-import { useEffect, useRef, useState } from 'react';
 
-export function AnimatedTestimonials({
+// Standard icons from Material Symbols to avoid lucide issues
+const QuoteIcon = () => <span className="material-symbols-outlined rotate-180 opacity-20">format_quote</span>;
+
+export const AnimatedTestimonials = ({
   title = 'Voices from the Path',
   subtitle = 'Reflections from those who have walked this journey.',
   testimonials = [],
   autoRotateInterval = 6000,
   className,
-}) {
+}) => {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const sectionRef = useRef(null);
@@ -69,37 +73,29 @@ export function AnimatedTestimonials({
               {subtitle}
             </p>
 
-            {/* Navigation dots */}
             <div className="flex items-center gap-3 pt-2">
               {testimonials.map((_, index) => (
                 <button
                   key={index}
                   onClick={() => setActiveIndex(index)}
                   className={`h-2.5 rounded-full transition-all duration-500 ${
-                    activeIndex === index
-                      ? 'w-10 bg-[#1b2e11]'
-                      : 'w-2.5 bg-[#1b2e11]/25'
+                    activeIndex === index ? 'w-10 bg-[#1b2e11]' : 'w-2.5 bg-[#1b2e11]/25'
                   }`}
                   aria-label={`View testimonial ${index + 1}`}
                 />
               ))}
             </div>
 
-            {/* Prev / Next arrows */}
             <div className="flex gap-3 pt-2">
               <button
-                onClick={() =>
-                  setActiveIndex((i) => (i - 1 + testimonials.length) % testimonials.length)
-                }
+                onClick={() => setActiveIndex((i) => (i - 1 + testimonials.length) % testimonials.length)}
                 className="w-11 h-11 rounded-full border border-[#1b2e11]/20 flex items-center justify-center text-[#1b2e11]/60 hover:bg-[#1b2e11] hover:text-white transition-all duration-300"
                 aria-label="Previous"
               >
                 ‹
               </button>
               <button
-                onClick={() =>
-                  setActiveIndex((i) => (i + 1) % testimonials.length)
-                }
+                onClick={() => setActiveIndex((i) => (i + 1) % testimonials.length)}
                 className="w-11 h-11 rounded-full border border-[#1b2e11]/20 flex items-center justify-center text-[#1b2e11]/60 hover:bg-[#1b2e11] hover:text-white transition-all duration-300"
                 aria-label="Next"
               >
@@ -108,7 +104,6 @@ export function AnimatedTestimonials({
             </div>
           </motion.div>
 
-          {/* Right — Animated testimonial card stack */}
           <motion.div variants={itemVariants} className="relative min-h-[360px] md:min-h-[420px]">
             {testimonials.map((testimonial, index) => (
               <motion.div
@@ -123,39 +118,28 @@ export function AnimatedTestimonials({
                 transition={{ duration: 0.55, ease: 'easeInOut' }}
                 style={{ zIndex: activeIndex === index ? 10 : 0, pointerEvents: activeIndex === index ? 'auto' : 'none' }}
               >
-                {/* Card — alternating light / dark like the original */}
                 <div
                   className={`rounded-2xl p-8 md:p-12 h-full flex flex-col shadow-xl ${
-                    index % 2 === 0
-                      ? 'bg-[#ECEEE5] border border-[#1b2e11]/10'
-                      : 'bg-[#1b2e11] text-white'
+                    index % 2 === 0 ? 'bg-[#ECEEE5] border border-[#1b2e11]/10' : 'bg-[#1b2e11] text-white'
                   }`}
                 >
-                  {/* Quote icon */}
-                  <Quote
-                    className={`h-8 w-8 mb-6 rotate-180 ${
-                      index % 2 === 0 ? 'text-[#1b2e11]/15' : 'text-white/15'
-                    }`}
-                  />
+                  <QuoteIcon />
 
                   <p
-                    className={`font-serif text-xl md:text-2xl italic leading-relaxed flex-1 ${
+                    className={`font-serif text-xl md:text-2xl italic leading-relaxed flex-1 mt-6 ${
                       index % 2 === 0 ? 'text-[#1b2e11]' : 'text-[#ECEEE5]'
                     }`}
                   >
                     {testimonial.content}
                   </p>
 
-                  <Separator className="my-6" />
+                  <Separator className="my-6 opacity-20" />
 
-                  {/* Author row */}
                   <div className="flex items-center gap-4">
                     <Avatar className="h-12 w-12 border-2 border-[#1b2e11]/10">
                       <AvatarFallback
                         className={
-                          index % 2 === 0
-                            ? 'bg-[#1b2e11] text-[#ECEEE5]'
-                            : 'bg-[#ECEEE5] text-[#1b2e11]'
+                          index % 2 === 0 ? 'bg-[#1b2e11] text-[#ECEEE5]' : 'bg-[#ECEEE5] text-[#1b2e11]'
                         }
                       >
                         {testimonial.initials}
@@ -181,13 +165,11 @@ export function AnimatedTestimonials({
                 </div>
               </motion.div>
             ))}
-
-            {/* Decorative blobs */}
-            <div className="absolute -bottom-8 -left-8 h-28 w-28 rounded-2xl bg-[#1b2e11]/5 -z-10" />
-            <div className="absolute -top-8 -right-8 h-28 w-28 rounded-2xl bg-[#1b2e11]/5 -z-10" />
           </motion.div>
         </motion.div>
       </div>
     </section>
   );
-}
+};
+
+export default AnimatedTestimonials;

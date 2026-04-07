@@ -10,15 +10,17 @@ export default function Home() {
       {/*  Hero Section  */}
 <header className="relative min-h-[600px] md:min-h-[921px] flex items-center overflow-hidden">
 <div className="absolute inset-0 z-0">
-<video
-  autoPlay
-  loop
-  muted
-  playsInline
-  className="w-full h-full object-cover"
->
-  <source src="/main_page.mp4" type="video/mp4" />
-</video>
+  <video
+    autoPlay
+    loop
+    muted
+    playsInline
+    className="w-full h-full object-cover"
+  >
+    <source src="/main_page.mp4" type="video/mp4" />
+  </video>
+  {/*  Gradient Scrim for Legibility  */}
+  <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent pointer-events-none"></div>
 </div>
 <div className="relative z-10 w-full max-w-screen-2xl mx-auto px-6 md:px-12 pt-20">
 <div className="max-w-3xl">

@@ -7,76 +7,72 @@ import {
   AccordionItem, 
   AccordionTrigger 
 } from './accordion';
-import { Users, CheckCircle, Sun, Briefcase } from 'lucide-react';
+
+// Simple placeholder icons since lucide-react@1.7.0 might be missing exports
+const UsersIcon = () => <span className="material-symbols-outlined">groups</span>;
+const CheckCircleIcon = () => <span className="material-symbols-outlined">verified</span>;
+const SunIcon = () => <span className="material-symbols-outlined">light_mode</span>;
+const BriefcaseIcon = () => <span className="material-symbols-outlined">work</span>;
 
 const faqItems = [
   {
-    id: "item-1",
-    question: "Who can practice?",
-    answer: "Classical Hatha Yoga is designed for everyone. Regardless of age, physical condition, or lifestyle, these practices can be adapted to suit your unique needs and capacities.",
-    icon: Users
+    question: "Do I need previous yoga experience?",
+    answer: "No, our classes are designed for all levels. Whether you're a complete beginner or an experienced practitioner, our instructors will guide you through the practices at a pace that's right for you.",
+    icon: <UsersIcon />
   },
   {
-    id: "item-2",
-    question: "Is prior experience required?",
-    answer: "No prior experience is necessary. Our introductory programs are specifically crafted for beginners to build a solid foundation from the ground up, ensuring safe and effective practice.",
-    icon: CheckCircle
+    question: "What should I bring to class?",
+    answer: "Comfortable, breathable clothing is recommended. We provide all necessary props and equipment. You may bring your own yoga mat if you prefer.",
+    icon: <CheckCircleIcon />
   },
   {
-    id: "item-3",
-    question: "How soon can I feel the benefits?",
-    answer: "Many practitioners report a sense of lightness and clarity after the very first session. Consistent practice over 2–3 weeks usually yields noticeable improvements in physical flexibility and mental calmness.",
-    icon: Sun
+    question: "How often should I practice?",
+    answer: "For best results, we recommend practicing at least 2-3 times per week. However, even once a week can provide significant benefits to your physical and mental well-being.",
+    icon: <SunIcon />
   },
   {
-    id: "item-4",
-    question: "Is it suitable for working professionals?",
-    answer: "Absolutely. The practices are particularly beneficial for those with demanding careers, as they help manage stress, improve posture affected by desk work, and increase sustained energy levels throughout the day.",
-    icon: Briefcase
+    question: "Can I join online sessions?",
+    answer: "Yes, we offer both in-person and live online sessions. Our online classes provide the same high-quality instruction and personal attention as our in-person sessions.",
+    icon: <BriefcaseIcon />
   }
 ];
 
-export default function FAQBlock() {
+export const FAQBlock = () => {
   return (
-    <section className="bg-surface-container-low py-20 md:py-32">
-      <div className="mx-auto max-w-7xl px-6 md:px-12">
-        <div className="flex flex-col gap-12 lg:flex-row lg:gap-24">
-          <div className="lg:w-1/3">
-            <div className="sticky top-32 reveal">
-              <h2 className="font-headline text-4xl md:text-6xl text-primary mb-6 leading-tight italic">
-                Frequently <br className="hidden lg:block" /> Asked <br className="hidden lg:block" /> Enquiries
-              </h2>
-              <p className="text-on-surface-variant font-serif text-lg md:text-xl italic max-w-xs">
-                Finding clarity before you begin your transformation.
-              </p>
-              <div className="mt-10 pt-10 border-t border-outline-variant/10">
-                <p className="text-sm text-primary/40 uppercase tracking-widest font-bold mb-4">Need more help?</p>
-                <a href="#home" className="text-primary font-headline text-xl italic hover:underline underline-offset-4 decoration-primary/30 leading-relaxed block">
-                  Connect with our <br/> guidance team
-                </a>
-              </div>
-            </div>
+    <section className="py-20 md:py-32 px-6 md:px-12 bg-white overflow-hidden">
+      <div className="max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-24">
+          {/* Left Side: Header */}
+          <div className="md:col-span-4 lg:sticky lg:top-32 h-fit">
+            <h2 className="font-headline text-4xl md:text-6xl text-[#1b2e11] italic leading-tight mb-6 reveal">
+              Common <br /> <span className="swash-italic">Enquiries</span>
+            </h2>
+            <p className="font-serif text-lg text-[#1b2e11]/60 italic leading-relaxed reveal delay-100">
+              Find answers to the most frequently asked questions about our practices, registration, and sessions.
+            </p>
           </div>
-          <div className="lg:w-2/3">
+
+          {/* Right Side: Accordion */}
+          <div className="md:col-span-8 reveal delay-200">
             <Accordion type="single" collapsible className="w-full space-y-4">
               {faqItems.map((item, index) => (
                 <AccordionItem 
-                  key={item.id} 
-                  value={item.id}
-                  className={`bg-surface p-2 md:p-4 rounded-2xl border-none shadow-sm reveal delay-${(index + 1) * 100}`}
+                  key={index} 
+                  value={`item-${index}`}
+                  className="bg-[#ECEEE5] border border-[#1b2e11]/10 rounded-2xl overflow-hidden px-6 py-2 transition-all duration-300 hover:border-[#1b2e11]/30 hover:shadow-lg hover:shadow-[#1b2e11]/5"
                 >
-                  <AccordionTrigger className="px-4 hover:no-underline">
-                    <div className="flex items-center gap-6">
-                      <div className="flex shrink-0 size-10 md:size-12 bg-primary/5 rounded-full items-center justify-center text-primary/60">
-                        <item.icon className="size-5 md:size-6" strokeWidth={1.5} />
+                  <AccordionTrigger className="hover:no-underline group">
+                    <div className="flex items-center gap-4 text-left">
+                      <div className="p-2 rounded-full bg-[#1b2e11]/5 text-[#1b2e11] group-hover:bg-[#1b2e11] group-hover:text-white transition-colors duration-300">
+                         {item.icon}
                       </div>
-                      <span>{item.question}</span>
+                      <span className="font-headline text-xl md:text-2xl text-[#1b2e11] italic">
+                        {item.question}
+                      </span>
                     </div>
                   </AccordionTrigger>
-                  <AccordionContent className="px-4 md:px-6">
-                    <div className="pl-16 md:pl-18">
-                      <p>{item.answer}</p>
-                    </div>
+                  <AccordionContent className="font-serif text-lg text-[#1b2e11]/70 leading-relaxed pb-6 pt-2 pl-14">
+                    {item.answer}
                   </AccordionContent>
                 </AccordionItem>
               ))}
@@ -86,4 +82,6 @@ export default function FAQBlock() {
       </div>
     </section>
   );
-}
+};
+
+export default FAQBlock;
